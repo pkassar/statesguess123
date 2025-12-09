@@ -1,0 +1,118 @@
+.found-states-container {
+  max-height: 400px;
+  display: flex;
+  flex-direction: column;
+}
+
+.progress-header {
+  margin-bottom: 10px;
+}
+
+.progress-header h3 {
+  margin: 0;
+  color: #333;
+  font-size: 1rem;
+}
+
+.states-table-wrapper {
+  flex: 1;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background-color: #fff;
+}
+
+.empty-message {
+  text-align: center;
+  padding: 20px;
+  color: #999;
+  font-style: italic;
+}
+
+.states-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.states-table td {
+  padding: 4px 8px;
+  border: none;
+  color: #333;
+}
+
+.states-table tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.state-cell {
+  width: 33.33%;
+  min-height: 24px;
+  transition: opacity 0.2s ease;
+}
+
+.state-cell-empty {
+  opacity: 0.15;
+  color: transparent;
+  background-color: #f5f5f5;
+}
+
+.state-cell-found {
+  opacity: 1;
+  color: #333;
+}
+
+.state-cell-new {
+  animation: slideInFadeHighlight 0.6s ease forwards;
+  background-color: #e8f5e9 !important;
+  font-weight: 600;
+  color: #2e7d32;
+  border: none !important;
+}
+
+@keyframes slideInFade {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInFadeHighlight {
+  0% {
+    opacity: 0;
+    transform: translateY(-15px) scale(0.95);
+    background-color: #c8e6c9;
+  }
+  50% {
+    transform: translateY(0) scale(1.05);
+    background-color: #a5d6a7;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    background-color: #e8f5e9;
+  }
+}
+
+.states-table-wrapper::-webkit-scrollbar {
+  width: 8px;
+}
+
+.states-table-wrapper::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.states-table-wrapper::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+.states-table-wrapper::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
